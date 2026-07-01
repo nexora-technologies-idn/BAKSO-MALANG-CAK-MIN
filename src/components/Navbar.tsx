@@ -51,11 +51,11 @@ export default function Navbar({
             className="flex flex-col cursor-pointer"
             id="nav-logo"
           >
-            <span className="font-serif text-xl sm:text-2xl font-extrabold text-brand-primary dark:text-rose-400 tracking-tight">
+            <span className="font-serif text-2xl sm:text-3xl font-black text-brand-primary dark:text-rose-400 tracking-tight">
               Bakso Malang <span className="text-brand-secondary dark:text-rose-200">Cak Min</span>
             </span>
             <span className="text-[10px] uppercase tracking-widest font-sans font-semibold text-brand-secondary/70 dark:text-rose-200/50 -mt-1">
-              Heritage Culinary Sejak 1988
+              Makan Enak Bersama Keluarga!
             </span>
           </div>
 
@@ -113,10 +113,10 @@ export default function Navbar({
             {/* CTA Button */}
             <button
               onClick={onOpenReservation}
-              className="hidden sm:inline-flex bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-2.5 rounded-full font-sans text-xs font-semibold tracking-wider uppercase transition-all duration-300 transform active:scale-95 shadow-md shadow-brand-primary/20"
+              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-green-500/30"
               id="btn-nav-order"
-            >
-              Pesan Sekarang
+             >
+               Pesan via WhatsApp
             </button>
 
             {/* Mobile Menu Toggle */}
@@ -156,8 +156,8 @@ export default function Navbar({
                 onOpenReservation();
               }}
               className="w-full mt-4 bg-brand-primary hover:bg-brand-primary-hover text-white py-3 rounded-full font-sans text-sm font-semibold uppercase tracking-wider transition-all duration-300"
-            >
-              Pesan Sekarang
+            >Pesan via WhatsApp →
+              
             </button>
           </div>
         </div>

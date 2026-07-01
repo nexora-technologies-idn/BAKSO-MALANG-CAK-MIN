@@ -18,29 +18,35 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isReservationOpen, setIsReservationOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   // Load cart and theme from localStorage on mount
-  useEffect(() => {
-    const savedCart = localStorage.getItem('cakmin_cart');
-    if (savedCart) {
-      try {
-        setCart(JSON.parse(savedCart));
-      } catch (e) {
-        console.error('Failed to parse cart data', e);
-      }
-    }
+useEffect(() => {
+  const timer = setTimeout(() => setLoading(false), 1200);
 
-    const savedTheme = localStorage.getItem('cakmin_theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    
-    setIsDarkMode(initialDark);
-    if (initialDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+  const savedCart = localStorage.getItem('cakmin_cart');
+  if (savedCart) {
+    try {
+      setCart(JSON.parse(savedCart));
+    } catch (e) {
+      console.error('Failed to parse cart data', e);
     }
-  }, []);
+  }
+
+  const savedTheme = localStorage.getItem('cakmin_theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+
+  setIsDarkMode(initialDark);
+
+  if (initialDark) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+
+  return () => clearTimeout(timer);
+}, []);
 
   // Sync cart to localStorage
   const saveCart = (newCart: CartItem[]) => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowRight, MessageSquare, Star } from 'lucide-react';
 
 interface HeroProps {
   onSeeMenu: () => void;
@@ -20,18 +20,41 @@ export default function Hero({ onSeeMenu, onOpenReservation }: HeroProps) {
             Resep Warisan Sejak 1988
           </span>
           
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight leading-tight mb-6">
-            Bakso Malang <span className="text-brand-primary dark:text-rose-500 relative inline-block">Cak Min</span>
-          </h1>
+          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white">
+            Kuah Kaldu Gurih,
+           <br />
+           <span className="text-brand-primary dark:text-rose-500">
+             Bakso Asli Malang
+           </span>
+           <br />
+           Sejak 1988
+           </h1>
           
-          <p className="font-sans text-base sm:text-lg text-brand-secondary dark:text-zinc-300 mb-10 leading-relaxed">
-            Bakso Asli Malang dengan Kuah Gurih Berkaldu dan Bakso Berkualitas Tinggi. Nikmati kehangatan cita rasa autentik warisan leluhur yang meresap di setiap suapan.
+          <p className="mt-6 text-lg leading-8 text-zinc-600 dark:text-zinc-300 max-w-xl">
+            Nikmati kelezatan Bakso Malang autentik dengan kuah kaldu sapi yang dimasak
+            berjam-jam, bakso premium, pangsit renyah, dan cita rasa legendaris yang
+            telah dipercaya ribuan pelanggan selama puluhan tahun.
           </p>
+
+          <div className="flex items-center gap-3 mb-10">
+  <div className="flex text-yellow-400">
+    <Star fill="currentColor" size={18} />
+    <Star fill="currentColor" size={18} />
+    <Star fill="currentColor" size={18} />
+    <Star fill="currentColor" size={18} />
+    <Star fill="currentColor" size={18} />
+  </div>
+
+  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+    <span className="font-bold">4.9/5</span> dari lebih dari{" "}
+    <span className="font-bold">2.000+</span> pelanggan
+  </p>
+</div>
           
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
             <button
               onClick={onSeeMenu}
-              className="px-8 py-4 bg-brand-primary hover:bg-brand-primary-hover text-white rounded-2xl font-sans text-sm font-bold flex items-center justify-center gap-2 group transition-all duration-300 hover:shadow-xl hover:shadow-brand-primary/20 active:scale-95 shadow-md"
+              className="px-8 py-4 bg-gradient-to-r from-brand-primary to-red-600 text-white rounded-2xl font-bold flex items-center justify-center gap-2 group transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30"
               id="hero-btn-menu"
             >
               Lihat Menu Lengkap
@@ -61,8 +84,8 @@ export default function Hero({ onSeeMenu, onOpenReservation }: HeroProps) {
               <p className="text-xs text-brand-secondary/80 dark:text-zinc-400 font-sans mt-1">Berlebih & Alami</p>
             </div>
             <div>
-              <p className="font-serif text-2xl sm:text-3xl font-bold text-brand-primary dark:text-rose-500">Halal</p>
-              <p className="text-xs text-brand-secondary/80 dark:text-zinc-400 font-sans mt-1">Sertifikat Resmi MUI</p>
+              <p className="font-serif text-2xl sm:text-3xl font-bold text-brand-primary dark:text-rose-500">⭐ 4.9 Rating</p>
+              <p className="text-xs text-brand-secondary/80 dark:text-zinc-400 font-sans mt-1">🍜 25.000+ Porsi Terjual</p>
             </div>
           </div>
         </div>
@@ -70,12 +93,13 @@ export default function Hero({ onSeeMenu, onOpenReservation }: HeroProps) {
         {/* Right column - image with nice container shape */}
         <div className="relative flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: '300ms' }}>
           {/* Decorative Backdrops */}
-          <div className="absolute -top-4 -left-4 w-72 h-72 bg-rose-200/20 dark:bg-rose-950/20 rounded-[40px] transform -rotate-6 pointer-events-none" />
+          <div className="absolute -top-4 -left-4 w-72 h-72 bg-rose-200/20 dark:bg-rose-950/20 rounded-[50px] transform -rotate-6 pointer-events-none" />
           <div className="absolute -bottom-4 -right-4 w-72 h-72 bg-amber-100/30 dark:bg-yellow-950/10 rounded-[40px] transform rotate-6 pointer-events-none" />
           
-          <div className="relative z-10 rounded-[40px] overflow-hidden aspect-square max-w-md w-full shadow-2xl border border-zinc-200/50 dark:border-zinc-800/50">
+          <div className="relative z-10 rounded-[50px] overflow-hidden aspect-square max-w-xl w-full shadow-2xl border border-zinc-200/50 dark:border-zinc-800/50">
+            <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/20 via-transparent to-yellow-300/20 rounded-[50px] z-10"></div>
             <img 
-              className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700" 
+              className="w-full h-full object-cover transform hover:scale-1 transition-transform duration-700" 
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFDrke-EolFLhj-NBQGFGSleou0UuBhhAbttTJ-r11RYbRZ2TEIOkA5o-OWiaU0v4hNg_aqHoAExyYu221MW8Nj8_xfgOQWFcZyaHU6iu0s5otbnPM4juplRRKljpw23sMfMpjsfE4bf9GH2-_wBZI25zi_fj00uTQfNWA-HF917vXAjUvZD9wqPvoK5MFn47WQSN9bGt60myP7zr412viYQvopdDyf9PJF4L5bM4I4fvh8EE9H7wyRvs9ledsd33SnFbl51_16-_k" 
               alt="Steaming bowl of authentic Bakso Malang"
               referrerPolicy="no-referrer"
