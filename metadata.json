@@ -1,0 +1,6 @@
+{
+  "name": "Bakso Malang Cak Min",
+  "description": "Official digital experience for Bakso Malang Cak Min, blending authentic Indonesian street-food heritage with modern convenience, including an interactive menu, responsive cart, and online booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

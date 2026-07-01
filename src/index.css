@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Be+Vietnam+Pro:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  
+  --color-brand-primary: #a20513;
+  --color-brand-primary-hover: #c62828;
+  --color-brand-secondary: #75584d;
+  --color-brand-background: #fff8f1;
+  --color-brand-surface: #f4ede5;
+  --color-brand-gold: #f8bd2a;
+}
+
+@layer utilities {
+  .glass-nav {
+    background-color: rgba(255, 248, 241, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  
+  .glass-nav-dark {
+    background-color: rgba(30, 27, 23, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-card {
+    background: rgba(255, 248, 241, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(143, 112, 108, 0.15);
+  }
+  
+  .glass-card-dark {
+    background: rgba(30, 27, 23, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(228, 190, 186, 0.1);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #a20513;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #fff8f1;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
